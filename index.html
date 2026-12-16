@@ -73,8 +73,8 @@ body { margin:0; font-family:"Barlow",sans-serif }
   <a href="index.html"><img src="pic/logo-3ct.svg" alt="3CT"></a>
   <nav>
     <a href="#servicios">Application Security</a>
-    <a href="#servicios">Consultoría tecnológica</a>
     <a href="capacitacion.html">Capacitación</a>
+    <a href="#servicios">Consultoría tecnológica</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
@@ -83,7 +83,7 @@ body { margin:0; font-family:"Barlow",sans-serif }
     <div>
     <h1>Tecnología, seguridad e innovación para tu empresa</h1>
     <p>Ayudamos a las organizaciones a proteger sus aplicaciones, modernizar sus plataformas y fortalecer sus equipos tecnológicos.</p>
-    <a class="b" href="https://wa.me/5215530602252?text=Hola,%20quiero%20solicitar%20una%20evaluaci%C3%B3n%20t%C3%A9cnica">Solicitar evaluación técnica</a>
+    <a class="b" href="#" data-eval>Solicitar evaluación técnica</a>
     <a class="b o" href="#servicios">Conocer nuestros servicios</a>
     </div>
     <img src="pic/appsec-hero.jpg" width="1113" height="505" alt="Especialista revisando una vulnerabilidad en el código">
@@ -91,23 +91,24 @@ body { margin:0; font-family:"Barlow",sans-serif }
 
   <div id="servicios"><div class="w">
     <div class="app">
+      <p class="tag">Servicio principal</p>
       <h2>Application Security</h2>
       <p><strong>De vulnerabilidades identificadas a correcciones verificadas.</strong><br>
       Remediación de vulnerabilidades en aplicaciones empresariales, asistida por IA y validada por especialistas.</p>
       <ol><li>1. Identificación</li><li>2. Remediación</li><li>3. Validación</li></ol>
       <ul><li>Java</li><li>.NET</li><li>Angular</li><li>Python</li></ul>
-      <a class="b" href="https://wa.me/5215530602252?text=Hola,%20quiero%20solicitar%20una%20evaluaci%C3%B3n%20t%C3%A9cnica">Solicitar evaluación técnica</a>
+      <a class="b" href="#" data-eval>Solicitar evaluación técnica</a>
     </div>
     <div class="duo">
-      <div>
-        <h3>Consultoría tecnológica</h3>
-        <p>Desarrollo, arquitectura, DevOps, cloud y modernización de aplicaciones.</p>
-        <a class="b o" href="https://wa.me/5215530602252?text=Hola,%20quiero%20informes%20sobre%20consultor%C3%ADa">Consultar por WhatsApp</a>
-      </div>
       <div>
         <h3>Capacitación</h3>
         <p>Cursos, diplomados y formación tecnológica para profesionales y empresas.</p>
         <a class="b o" href="capacitacion.html">Ver capacitación</a>
+      </div>
+      <div>
+        <h3>Consultoría tecnológica</h3>
+        <p>Desarrollo, arquitectura, DevOps, cloud y modernización de aplicaciones.</p>
+        <a class="b o" href="https://wa.me/5215530602252?text=Hola,%20quiero%20informes%20sobre%20consultor%C3%ADa">Consultar por WhatsApp</a>
       </div>
     </div>
   </div></div>
@@ -122,6 +123,53 @@ body { margin:0; font-family:"Barlow",sans-serif }
   <a href="https://wa.me/5215530602252">WhatsApp +52 1 55 3060 2252</a>
   <a href="mailto:contacto@3ct.mx">contacto@3ct.mx</a>
 </footer>
-<a class="wa" href="https://wa.me/5215530602252?text=Hola,%20quiero%20mas%20informes%20por%20favor" target="_blank" rel="noopener">WhatsApp</a>
+<a class="wa" href="https://wa.me/5215530602252?text=Hola,%20quiero%20m%C3%A1s%20informes%20por%20favor" target="_blank" rel="noopener">WhatsApp</a>
+<dialog id="eval" aria-labelledby="eval-t">
+<form id="eval-f">
+  <h2 id="eval-t">Solicitar evaluación técnica</h2>
+  <label>Nombre *<input name="Nombre" required autocomplete="name"></label>
+  <label>Empresa *<input name="Empresa" required autocomplete="organization"></label>
+  <label>Correo de trabajo *<input name="Correo" type="email" required autocomplete="email"></label>
+  <label>Teléfono<input name="Teléfono" type="tel" autocomplete="tel"></label>
+  <label>Tecnología principal<select name="Tecnología"><option>Java</option><option>.NET</option><option>Angular</option><option>Python</option><option>Varias u otra</option></select></label>
+  <label>¿Qué necesitas?<textarea name="Necesidad" rows="3" maxlength="600"></textarea></label>
+  <small>No incluyas código, contraseñas ni detalles de vulnerabilidades.</small>
+  <button value="wa">Enviar por WhatsApp</button>
+  <button value="mail" class="o">Enviar por correo</button>
+  <button type="button" class="x" onclick="this.closest('dialog').close()">Cerrar</button>
+</form>
+</dialog>
+<style>
+#eval { width:min(460px,94vw); max-height:92vh; padding:24px; border:0; border-top:6px solid #A30B37; border-radius:8px; color:#222 }
+#eval::backdrop { background:rgba(17,17,17,.6) }
+#eval h2 { margin:0 0 12px; color:#1A659E }
+#eval label { display:block; margin-bottom:10px; font-weight:600 }
+#eval input, #eval select, #eval textarea { display:block; width:100%; box-sizing:border-box; margin-top:4px; padding:9px; font:inherit; border:1px solid #888; border-radius:4px }
+#eval button { display:block; width:100%; margin-top:10px; padding:11px; font:inherit; font-weight:700; cursor:pointer; border:2px solid #1A659E; border-radius:6px; background:#1A659E; color:#fff }
+#eval button.o { background:#fff; color:#1A659E }
+#eval button.x { border:0; background:none; color:#222 }
+</style>
+<script>
+(function(){
+  var d = document.getElementById('eval'), f = document.getElementById('eval-f');
+  document.querySelectorAll('[data-eval]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); d.showModal(); });
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var via = e.submitter ? e.submitter.value : 'wa';
+    var txt = 'Solicitud de evaluación técnica\n' + Array.from(new FormData(f))
+      .filter(function(p){ return p[1].trim(); })
+      .map(function(p){ return p[0] + ': ' + p[1].trim(); }).join('\n');
+    gtag('event', 'conversion', {send_to: 'AW-1069296032/' + (via === 'wa' ? 'vkjcCIi07ogYEKDT8P0D' : '3M0VCI607ogYEKDT8P0D')});
+    if (via === 'wa') window.open('https://wa.me/5215530602252?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    else {
+      // Algunos programas de correo leen mal los acentos en enlaces mailto: se envía el texto sin ellos
+      var plano = function(t){ return encodeURIComponent(t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿¡]/g, '').replace(/\n/g, '\r\n')); };
+      location.href = 'mailto:contacto@3ct.mx?subject=' + plano('Solicitud de evaluación técnica') + '&body=' + plano(txt);
+    }
+  });
+})();
+</script>
 </body>
 </html>
