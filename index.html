@@ -91,7 +91,6 @@ body { margin:0; font-family:"Barlow",sans-serif }
 
   <div id="servicios"><div class="w">
     <div class="app">
-      <p class="tag">Servicio principal</p>
       <h2>Application Security</h2>
       <p><strong>De vulnerabilidades identificadas a correcciones verificadas.</strong><br>
       Remediación de vulnerabilidades en aplicaciones empresariales, asistida por IA y validada por especialistas.</p>
@@ -163,11 +162,7 @@ body { margin:0; font-family:"Barlow",sans-serif }
       .map(function(p){ return p[0] + ': ' + p[1].trim(); }).join('\n');
     gtag('event', 'conversion', {send_to: 'AW-1069296032/' + (via === 'wa' ? 'vkjcCIi07ogYEKDT8P0D' : '3M0VCI607ogYEKDT8P0D')});
     if (via === 'wa') window.open('https://wa.me/5215530602252?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-    else {
-      // Algunos programas de correo leen mal los acentos en enlaces mailto: se envía el texto sin ellos
-      var plano = function(t){ return encodeURIComponent(t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿¡]/g, '').replace(/\n/g, '\r\n')); };
-      location.href = 'mailto:contacto@3ct.mx?subject=' + plano('Solicitud de evaluación técnica') + '&body=' + plano(txt);
-    }
+    else location.href = 'mailto:contacto@3ct.mx?subject=' + encodeURIComponent('Solicitud de evaluación técnica') + '&body=' + encodeURIComponent(txt);
   });
 })();
 </script>
